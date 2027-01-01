@@ -1,0 +1,14 @@
+// AMORA Service Worker. Nutzerdaten liegen in IndexedDB (lib/data/store.ts); hier nur App-Hülle und Push.
+const V = 'oura-v1', PAGES = ['/', '/aufgaben', '/einkauf', '/einkauf/markt', '/offline'];
+self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(V).then((c) => Promise.allSettled(['/offline', '/icons/icon-192.png', '/manifest.webmanifest'].map((u) => c.add(u))))); });
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', (e) => {
+  const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/')) return;
+  if (u.pathname.startsWith('/_next/static/') || u.pathname.startsWith('/icons/')) return e.respondWith(caches.match(r).then((h) => h || fetch(r).then((x) => { if (x.ok) { const c = x.clone(); caches.open(V).then((s) => s.put(r, c)); } return x; })));
+  const rsc = r.headers.get('rsc') === '1', page = r.mode === 'navigate'; if (!rsc && !page) return; const key = `${u.pathname}${rsc ? '?__rsc' : ''}`;
+  e.respondWith(fetch(r).then((x) => { if (x.ok && !x.redirected && PAGES.includes(u.pathname) && !r.headers.get('next-router-prefetch')) { const c = x.clone(); caches.open(V).then((s) => s.put(key, c)); } return x; }).catch(async () => (await caches.match(key)) || (page ? (await caches.match('/offline')) || Response.error() : Response.error())));
+});
+self.addEventListener('message', (e) => { if (e.data === 'warm') e.waitUntil(caches.open(V).then((c) => Promise.allSettled(PAGES.slice(0, 4).map(async (p) => { const r = await fetch(p, { credentials: 'same-origin' }); if (!r.ok || r.redirected) return; const html = await r.clone().text(); await c.put(p, r); await Promise.allSettled([...new Set([...html.matchAll(/\/_next\/static\/[^"'\\ ]+\.(?:js|css|woff2)/g)].map((m) => m[0]))].map(async (a) => (await c.match(a)) || c.add(a))); })))); });
+self.addEventListener('sync', (e) => { if (e.tag === 'oura-flush') e.waitUntil(self.clients.matchAll().then((c) => c.forEach((x) => x.postMessage('flush')))); });
+self.addEventListener('push', (e) => { const d = e.data ? e.data.json() : {}; e.waitUntil(self.registration.showNotification(d.title || 'AMORA', { body: d.body || '', icon: '/icons/icon-192.png', badge: '/icons/badge.png', tag: d.tag, data: { url: d.url || '/' } })); });
+self.addEventListener('notificationclick', (e) => { e.notification.close(); const u = new URL(e.notification.data.url, location.origin); if (u.origin !== location.origin) return; e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((c) => { const w = c[0]; return w ? w.navigate(u.href).then((x) => x && x.focus()) : self.clients.openWindow(u.href); })); });
