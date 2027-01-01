@@ -16,6 +16,8 @@ export default {
   poweredByHeader: false,
   reactStrictMode: true,
   typedRoutes: false,
+  // Hostinger blockiert beim Build lokale Verbindungen; PostCSS läuft deshalb in Threads statt in eigenen Prozessen
+  experimental: { turbopackPluginRuntimeStrategy: 'workerThreads' },
   serverExternalPackages: ['web-push', 'nodemailer', '@react-pdf/renderer'],
   outputFileTracingIncludes: { '/api/goals/pdf': ['./assets/fonts/*.ttf'] },
   async headers() {
