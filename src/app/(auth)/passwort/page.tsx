@@ -1,0 +1,1 @@
+import { AuthForm } from '@/components/auth-form'; export const metadata = { title: 'Passwort' }; export default async function P({ searchParams }: { searchParams: Promise<{ neu?: string }> }) { return <AuthForm mode={(await searchParams).neu ? 'newpw' : 'reset'} />; }

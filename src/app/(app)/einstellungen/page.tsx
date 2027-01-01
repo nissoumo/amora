@@ -1,0 +1,1 @@
+import { Suspense } from 'react'; import { SettingsPage } from '@/components/modules/settings'; export const metadata = { title: 'Einstellungen' }; export default function P() { return <Suspense><SettingsPage /></Suspense>; }

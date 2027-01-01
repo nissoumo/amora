@@ -1,0 +1,1 @@
+import { Suspense } from 'react'; import { TasksPage } from '@/components/modules/tasks'; export const metadata = { title: 'Aufgaben' }; export default function P() { return <Suspense><TasksPage /></Suspense>; }

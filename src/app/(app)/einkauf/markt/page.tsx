@@ -1,0 +1,1 @@
+import { Suspense } from 'react'; import { MarketPage } from '@/components/modules/shopping'; export const metadata = { title: 'Supermarkt' }; export default function P() { return <Suspense><MarketPage /></Suspense>; }

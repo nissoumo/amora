@@ -1,0 +1,1 @@
+import { Suspense } from 'react'; import { GoalsDashboard } from '@/components/goals/dashboard'; export const metadata = { title: 'Unsere Ziele' }; export default function P() { return <Suspense><GoalsDashboard /></Suspense>; }

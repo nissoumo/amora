@@ -1,0 +1,1 @@
+import { GoalPage } from '@/components/goals/detail'; export const metadata = { title: 'Ziel' }; export default async function P({ params }: { params: Promise<{ id: string }> }) { return <GoalPage id={(await params).id} />; }

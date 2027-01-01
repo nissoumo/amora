@@ -1,0 +1,1 @@
+import { notFound } from 'next/navigation'; import { Story } from '@/components/goals/story'; export const metadata = { title: 'Unser Jahr' }; export default async function P({ params }: { params: Promise<{ jahr: string }> }) { const j = (await params).jahr; if (!/^20\d\d$/.test(j)) notFound(); return <Story year={+j} />; }

@@ -1,0 +1,1 @@
+import { CookPage } from '@/components/modules/recipes'; export const metadata = { title: 'Kochen' }; export default async function P({ params }: { params: Promise<{ id: string }> }) { return <CookPage id={(await params).id} />; }

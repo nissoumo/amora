@@ -1,0 +1,1 @@
+import { TripPage } from '@/components/modules/trips'; export const metadata = { title: 'Reise' }; export default async function P({ params }: { params: Promise<{ id: string }> }) { return <TripPage id={(await params).id} />; }

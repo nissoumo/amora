@@ -1,0 +1,1 @@
+import { Suspense } from 'react'; import { CalendarPage } from '@/components/modules/calendar'; export const metadata = { title: 'Kalender' }; export default function P() { return <Suspense><CalendarPage /></Suspense>; }

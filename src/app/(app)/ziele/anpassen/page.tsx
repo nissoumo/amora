@@ -1,0 +1,1 @@
+import { AdjustYear } from '@/components/goals/dashboard'; import { today } from '@/lib/dates'; export const metadata = { title: 'Jahr anpassen' }; export default async function P({ searchParams }: { searchParams: Promise<{ jahr?: string }> }) { const j = (await searchParams).jahr; return <AdjustYear year={/^20\d\d$/.test(j ?? '') ? +j! : +today().slice(0, 4)} />; }

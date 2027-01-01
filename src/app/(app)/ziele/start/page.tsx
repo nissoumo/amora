@@ -1,0 +1,1 @@
+import { GoalSetup } from '@/components/goals/setup'; import { today } from '@/lib/dates'; export const metadata = { title: 'Ziele einrichten' }; export default async function P({ searchParams }: { searchParams: Promise<{ jahr?: string }> }) { const j = (await searchParams).jahr; return <GoalSetup year={/^20\d\d$/.test(j ?? '') ? +j! : +today().slice(0, 4)} />; }

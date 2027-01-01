@@ -1,0 +1,1 @@
+import { Suspense } from 'react'; import { NotificationsPage } from '@/components/modules/notifications'; export const metadata = { title: 'Mitteilungen' }; export default function P() { return <Suspense><NotificationsPage /></Suspense>; }

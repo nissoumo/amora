@@ -1,0 +1,1 @@
+import { AuthForm } from '@/components/auth-form'; export const metadata = { title: 'Einladung' }; export default async function P({ params }: { params: Promise<{ token: string }> }) { return <AuthForm mode="invite" token={(await params).token} />; }

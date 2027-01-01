@@ -1,0 +1,1 @@
+import { Suspense } from 'react'; import { MemoriesPage } from '@/components/modules/memories'; export const metadata = { title: 'Erinnerungen' }; export default function P() { return <Suspense><MemoriesPage /></Suspense>; }
